@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Asheesh — December 27th</title>
+  <meta name="description" content="Celebrating Asheesh's birthday on December 27th and 7 years of creating on YouTube." />
+
+  <!-- Google Fonts: Space Grotesk (headings) & Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       AMBIENT CANVASES (Snowfall & Confetti)
+       ========================================================= -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Framed Background Photos (populated by script.js) -->
+  <div id="floating-bg-layer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       2. OPENING HOOK: PREMIERE SPLASH SCREEN
+       ========================================================= -->
+  <div id="premiere-splash" class="premiere-splash" role="dialog" aria-modal="true" aria-label="Birthday Premiere">
+    <div class="premiere-card glass-panel">
+      <div class="premiere-badge">
+        <span class="live-dot"></span>
+        <span>UNRELEASED BIRTHDAY SPECIAL</span>
+      </div>
+      <p class="premiere-kicker">DECEMBER 27TH EDITION</p>
+      <h1 class="premiere-title">NOW PREMIERING:<br />Asheesh's Birthday Special — December 27th</h1>
+      <p class="premiere-sub">7 years of creating, editing, and inspiring. Ready when you are.</p>
+      <button id="watch-premiere-btn" class="btn-premiere" type="button">
+        <span class="play-icon">▶</span> WATCH PREMIERE
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOP FLOATING CONTROLS (Snow & Sound Toggles)
+       ========================================================= -->
+  <header class="top-controls" aria-label="Site controls">
+    <div class="brand-pill glass-pill">
+      <span class="brand-dot"></span>
+      <span>ASHEESH • DEC 27</span>
+    </div>
+    <div class="control-buttons">
+      <button id="toggle-snow-btn" class="control-btn glass-pill" type="button" aria-pressed="true" title="Toggle Snowfall">
+        ❄️ <span class="btn-label">Snow: On</span>
+      </button>
+      <button id="toggle-sound-btn" class="control-btn glass-pill" type="button" aria-pressed="false" title="Toggle Chime Sound">
+        🔇 <span class="btn-label">Sound: Off</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN CONTENT
+       ========================================================= -->
+  <main id="main-content" class="main-content">
+
+    <!-- 3. HERO SECTION & MAIN PHOTO -->
+    <section id="hero" class="hero-section container">
+      <div class="hero-text">
+        <div class="hero-pill">
+          <span class="yt-accent">7 YEARS ON YOUTUBE</span> • DEC 27TH
+        </div>
+        <h1 class="hero-title">Happy Birthday, Asheesh — December 27th</h1>
+        <p class="hero-subtitle">
+          Seven years of hitting record, figuring things out frame by frame, and making something real out of thin air. Here’s to another year of creating, laughing, and leveling up.
+        </p>
+        <div class="hero-actions">
+          <a href="#showcase" class="btn-primary">Explore 7 Years</a>
+          <a href="#gallery" class="btn-secondary">Open Photo Gallery</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div id="main-photo-card" class="main-photo-card glass-panel" tabindex="0" role="button" aria-label="Open Main Photo in Lightbox">
+          <div class="main-photo-glow"></div>
+          <span class="featured-badge">FEATURED / MAIN FRAME</span>
+          <div class="main-photo-frame">
+            <img id="main-photo-img" src="" alt="Asheesh — Main Birthday Frame" />
+          </div>
+          <div class="main-photo-caption">
+            <span>Click to view full frame</span>
+            <span class="zoom-hint">⤢</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 3D CURVED CYLINDER ROTATING CHANNEL SHOWCASE -->
+    <section id="showcase" class="showcase-section container">
+      <div class="section-header">
+        <span class="section-tag">7 YEARS ON YOUTUBE</span>
+        <h2>The 3D Channel & Milestone Reel</h2>
+        <p>Drag to spin, hover to pause, or use the controls below to browse the journey across both channels.</p>
+      </div>
+
+      <!-- Channel Links -->
+      <div class="channel-links">
+        <a href="https://www.youtube.com/@asheit" target="_blank" rel="noopener noreferrer" class="channel-pill glass-panel">
+          <span class="yt-badge">▶</span>
+          <div>
+            <strong>@asheit</strong>
+            <span>Main Channel</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+        <a href="https://www.youtube.com/@asheeshit" target="_blank" rel="noopener noreferrer" class="channel-pill glass-panel">
+          <span class="yt-badge">▶</span>
+          <div>
+            <strong>@asheeshit</strong>
+            <span>Second Channel</span>
+          </div>
+          <span class="arrow">↗</span>
+        </a>
+      </div>
+
+      <!-- 3D Cylinder Stage -->
+      <div class="cylinder-stage" id="cylinder-stage" aria-label="3D Rotating Milestone Carousel">
+        <div class="cylinder-ring" id="cylinder-ring">
+          <!-- Panels injected by script.js -->
+        </div>
+      </div>
+
+      <div class="cylinder-controls">
+        <button id="cyl-prev" class="control-btn glass-pill" type="button" aria-label="Spin Left">← Spin Left</button>
+        <button id="cyl-pause" class="control-btn glass-pill" type="button" aria-pressed="false">⏸ Pause</button>
+        <button id="cyl-next" class="control-btn glass-pill" type="button" aria-label="Spin Right">Spin Right →</button>
+      </div>
+    </section>
+
+    <!-- 5. HUMANIZED MESSAGES: TEACHING, INSPIRING & MOTIVATING -->
+    <section id="messages" class="messages-section container">
+      <div class="section-header">
+        <span class="section-tag">FROM A CLOSE FRIEND</span>
+        <h2>What You Taught & Inspired</h2>
+        <p>No fancy speeches—just the real stuff I’ve picked up watching you create over the years.</p>
+      </div>
+
+      <div class="messages-grid">
+        <article class="message-card glass-panel">
+          <span class="msg-icon">🎬</span>
+          <h3>Creative Courage</h3>
+          <p>
+            You never waited for the “perfect” gear or the “perfect” moment. Watching you just start, experiment, and put your work out there taught me to stop overthinking and actually make things.
+          </p>
+        </article>
+
+        <article class="message-card glass-panel">
+          <span class="msg-icon">🎧</span>
+          <h3>Pacing & Sound Design</h3>
+          <p>
+            The way you care about the little cuts, the timing, and how a sound effect lands—it’s never just filler. You made me pay attention to the details that turn a normal clip into something memorable.
+          </p>
+        </article>
+
+        <article class="message-card glass-panel">
+          <span class="msg-icon">🎨</span>
+          <h3>Not Afraid of New Styles</h3>
+          <p>
+            Whether it was trying out wild edits, switching up formats, or pulling off a Gawx-style video just to see if you could—you’ve always been down to test new ideas without worrying about looking silly.
+          </p>
+        </article>
+
+        <article class="message-card glass-panel">
+          <span class="msg-icon">🔥</span>
+          <h3>Keeping Going When It’s Messy</h3>
+          <p>
+            Seven years isn’t an accident. Even when projects got chaotic or life got busy, you kept showing up. That kind of consistency is genuinely motivating.
+          </p>
+        </article>
+      </div>
+
+      <!-- Drop a Hype Interactive Bar -->
+      <div class="hype-box glass-panel">
+        <div class="hype-info">
+          <h3>Send Some Birthday Energy</h3>
+          <p>Every tap drops a little chaos on the screen.</p>
+        </div>
+        <div class="hype-actions">
+          <button id="hype-btn" class="btn-hype" type="button">
+            Mash for Birthday Hype 🚀
+          </button>
+          <div class="hype-counter glass-pill">
+            Hype Level: <strong id="hype-count">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE 30-PHOTO INTERACTIVE GALLERY (photo1 – photo30) -->
+    <section id="gallery" class="gallery-section container">
+      <div class="section-header">
+        <span class="section-tag">FRAMES</span>
+        <h2>The Photo Gallery</h2>
+        <p>Click any frame to open it full-screen. Switch views anytime.</p>
+      </div>
+
+      <div class="gallery-toolbar">
+        <div class="view-toggle glass-pill" role="tablist" aria-label="Gallery View Mode">
+          <button id="mode-mosaic-btn" class="toggle-tab active" type="button" role="tab" aria-selected="true">
+            🎞️ Filmstrip / Bento Mosaic
+          </button>
+          <button id="mode-polaroid-btn" class="toggle-tab" type="button" role="tab" aria-selected="false">
+            📸 Memory Polaroid Table
+          </button>
+        </div>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid mode-mosaic">
+        <!-- 30 photos injected by script.js -->
+      </div>
+    </section>
+
+    <!-- 7. CLOSING GRATITUDE LETTER & BIRTHDAY WISH -->
+    <section id="letter" class="letter-section container">
+      <div class="letter-card glass-panel">
+        <span class="section-tag">DECEMBER 27TH</span>
+        <h2>Happy Birthday, Asheesh</h2>
+        <div class="letter-body">
+          <p>Hey Asheesh,</p>
+          <p>
+            Happy Birthday! Seven years on YouTube is a massive milestone, and honestly, it’s been awesome watching you grow—not just as a creator, but as someone who genuinely cares about the craft.
+          </p>
+          <p>
+            Thank you for all the videos, the laughs, the late-night edits, and the quiet lessons in patience and creativity. You’ve inspired me more than you probably realize, and I’m grateful to be cheering you on.
+          </p>
+          <p>
+            I hope this next year brings you bigger ideas, cleaner timelines, zero corrupted exports, and a whole lot of happiness. Have the best December 27th.
+          </p>
+          <p class="letter-signoff">— Your Friend Harsh Ranjan, from Hajipur always rooting for you 🎬🎂</p>
+        </div>
+
+        <div class="letter-actions">
+          <button id="copy-link-btn" class="btn-secondary" type="button">
+            🔗 Copy Wish Link
+          </button>
+          <button id="replay-fx-btn" class="btn-primary" type="button">
+            🎉 Replay Snow & Confetti
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       LIGHTBOX VIEWER
+       ========================================================= -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo Lightbox" hidden>
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="lb-btn lb-close" type="button" aria-label="Close Lightbox">✕</button>
+      <button id="lightbox-prev" class="lb-btn lb-prev" type="button" aria-label="Previous Photo">←</button>
+      <figure class="lb-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption" class="lb-caption"></figcaption>
+      </figure>
+      <button id="lightbox-next" class="lb-btn lb-next" type="button" aria-label="Next Photo">→</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BACKGROUND MUSIC & FLOATING AUDIO CONTROLS
+       ========================================================= -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="audio/song.mp3" type="audio/mpeg" />
+    <source src="song.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="music-corner glass-pill" aria-label="Background music controls">
+    <button id="music-play-btn" class="music-btn" type="button" title="Play / Pause Music" aria-label="Play or Pause Music">
+      ⏸
+    </button>
+    <button id="music-mute-btn" class="music-btn" type="button" title="Mute / Unmute Music" aria-label="Mute or Unmute Music">
+      🔊
+    </button>
+    <span class="music-label">Birthday Track</span>
+  </div>
+
+  <!-- =========================================================
+       1. COLOR-BLIND JOKE EASTER EGG (CORNER BADGE)
+       ========================================================= -->
+  <div class="easter-egg-corner" title="Inside joke">
+    <span>if you can read me then you have recovered</span>
+    <a href="https://www.youtube.com/watch?v=ndE_1Jb3Xao&pp=ygUMYXNoZWVzaCBnYXd4" target="_blank" rel="noopener noreferrer">evidence</a>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
